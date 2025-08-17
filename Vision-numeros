@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Visor de Números</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+    #numero { font-size: 4rem; margin: 30px; padding: 20px; background: #fff; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    button { margin: 10px; padding: 10px 20px; font-size: 1.2rem; border: none; border-radius: 10px; cursor: pointer; }
+    #cargar { background: #007bff; color: #fff; }
+    #siguiente { background: #28a745; color: #fff; }
+    #pausa { background: #dc3545; color: #fff; }
+    input { margin: 10px; padding: 10px; width: 250px; border-radius: 10px; border: 1px solid #aaa; }
+  </style>
+</head>
+<body>
+  <h2>Visor de Números</h2>
+  <input type="text" id="lista" placeholder="Ej: 5,10,15,20">
+  <button id="cargar" onclick="iniciar()">Cargar Números</button>
+  <div id="numero">---</div>
+  <button id="siguiente" onclick="siguiente()">Siguiente</button>
+  <button id="pausa" onclick="togglePausa()">Pausar</button>
+
+  <script>
+    let numeros = [];
+    let indice = 0;
+    let enPausa = false;
+
+    function iniciar() {
+      const entrada = document.getElementById("lista").value;
+      numeros = entrada.split(",").map(n => n.trim()).filter(n => n !== "");
+      indice = 0;
+      enPausa = false;
+      document.getElementById("numero").innerText = numeros.length ? numeros[indice] : "---";
+    }
+
+    function siguiente() {
+      if (enPausa || numeros.length === 0) return;
+      if (indice < numeros.length - 1) {
+        indice++;
+        document.getElementById("numero").innerText = numeros[indice];
+      }
+    }
+
+    function togglePausa() {
+      enPausa = !enPausa;
+      document.getElementById("pausa").innerText = enPausa ? "Reanudar" : "Pausar";
+    }
+  </script>
+</body>
+</html>
